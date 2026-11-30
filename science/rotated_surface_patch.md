@@ -68,11 +68,12 @@ $A$. Those two columns must then have occupancies $(5,1)$,
 $(1,5)$ or $(3,3)$. All other columns have one site.
 
 The $X$ checks across columns 1 and 2 partition the row indices into
-middle blocks $\{0\},\{1,2\},\{3,4\},\ldots,\{d-2,d-1\}$.
+middle blocks. Row 0 is a singleton, followed by consecutive row pairs
+(1, 2), (3, 4), and so on through the final two rows.
 The parity vector of these blocks agrees in the two columns. The
-outer interfaces 0/1 and 2/3 each have blocks
-$\{0,1\},\{2,3\},\ldots,\{d-1\}$, so columns 1 and 2 must each have
-exactly one odd outer block. The set $A$ assigns each whole middle
+outer interfaces 0/1 and 2/3 instead group rows into pairs (0, 1),
+(2, 3), and so on, with the last row alone. Therefore columns 1 and 2
+must each have exactly one odd outer block. The set $A$ assigns each whole middle
 block to one of columns 1 and 2, alternating the owner.
 
 For $(5,1)$ or $(1,5)$, middle parity leaves two complete middle
@@ -126,7 +127,7 @@ encodings with universal product-unitary syndrome reversibility.
 
 The surface patch has $d^2$ data qubits. Operator weight, term count,
 geometric interaction range and native coefficient norm are distinct
-costs. In particular a nontrivial pure-$Z$ logical representative
+costs. In particular a nontrivial pure $Z$ logical representative
 has odd overlap with every column, so its horizontal coordinate span is
 the full patch. The calibration separately charges $d$ trusted signed
 phase addresses, Pauli toggles, extraction and repeated drift uses.
