@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      CAPTURE_REVISION: 337360a11aafbb8286b0d9f7cffa664b917e4fe9
+      CAPTURE_REVISION: 47724c016826b9c49a1e37b65c802e429860a69a
       REPRESENTATIVE_PAGE: science/rotated_surface_patch.md
     steps:
       - name: Check out the validation helpers
