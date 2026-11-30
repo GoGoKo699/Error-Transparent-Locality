@@ -10,7 +10,7 @@ From the repository root, using Python 3.10 or later:
 python verification/run_all.py
 ```
 
-The command runs fourteen scientific checks and compares their JSON output with the committed records. It reads files without modifying them. Assertions are part of the checks; do not disable them with `-O` or `PYTHONOPTIMIZE`.
+The command runs sixteen scientific checks and compares their JSON output with the committed records. It reads files without modifying them. Assertions are part of the checks; do not disable them with `-O` or `PYTHONOPTIMIZE`.
 
 An individual script prints its full certificate, for example:
 
@@ -22,6 +22,8 @@ python verification/five_qubit.py
 
 | Script | What is certified | Recorded result |
 |---|---|---|
+| [verify_surface_gate_d5.py](verify_surface_gate_d5.py) | Exact distance-five rotated patch order and coupling certificates | [verify_surface_gate_d5.json](results/verify_surface_gate_d5.json) |
+| [verify_surface_gate.py](verify_surface_gate.py) | Exact native order and coupling on the distance-seven rotated patch, from matched primal and dual certificates | [verify_surface_gate.json](results/verify_surface_gate.json) |
 | [nine_qubit_projector.py](nine_qubit_projector.py) | The 256-element signed stabilizer group, a two-dimensional code, distance three, all 28 full identities $HEP=E\overline ZP$, and the weight-three/four logical contributions | [nine_qubit_projector.json](results/nine_qubit_projector.json) |
 | [nine_qubit_css.py](nine_qubit_css.py) | An independent binary CSS derivation, all low-weight normalizers, literal logical-coset signs, sitewise cancellation, and 320 exact energy-plateau checks | [nine_qubit_css.json](results/nine_qubit_css.json) |
 | [five_qubit.py](five_qubit.py) | The established canonical construction for each of three logical axes, all 48 full error identities, orthogonal and complete syndrome projectors, exact Pauli coefficients, and $H_L^2=I$ | [five_qubit.json](results/five_qubit.json) |

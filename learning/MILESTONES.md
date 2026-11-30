@@ -245,6 +245,8 @@ Dependencies point only to earlier milestones. The map connects the load-bearing
 **Source pointers.** Anchor foundation: [Preskill §§7.4 and 7.10][p74]. Local bridge: [§9](PRESKILL_BRIDGE.md#9-the-same-code-in-a-syndrome-readout-experiment); [joint proof and witness](../science/gate_readout_tradeoff.md#2-joint-theorem).
 
 <a id="m19"></a>
+**Companion example.** Apply the same logic to the [rotated patch](../science/rotated_surface_patch.md): explain why odd intersections with a logical $X$ cut, together with the two-site moment constraints, raise the two-fault interaction order to at least $d+6$. Use [Preskill §§7.18.2–7.18.4](https://www.preskill.caltech.edu/ph219/chap7_26_6A.pdf) to connect the cut to the logical operator.
+
 ### M19: Concatenation preserves a parity obstruction to readout loss
 
 **Central question.** Which code family avoids every equal-support stabilizer/logical collision?

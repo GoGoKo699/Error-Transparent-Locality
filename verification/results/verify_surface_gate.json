@@ -1,0 +1,12 @@
+{
+  "distance": 7,
+  "minimum_interaction_order": 13,
+  "optimal_normalized_coupling": "25",
+  "verified_native_terms": 3029,
+  "verified_logical_Z_supports": {
+    "7": 296,
+    "9": 2201,
+    "11": 12624,
+    "13": 53139
+  }
+}

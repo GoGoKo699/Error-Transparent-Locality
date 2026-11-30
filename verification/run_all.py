@@ -12,6 +12,8 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 CHECKS = (
+    ("verify_surface_gate_d5", "distance-five rotated patch order and coupling optimum"),
+    ("verify_surface_gate", "distance-seven rotated patch order and coupling optimum"),
     ("nine_qubit_projector", "28 full nine-qubit error identities and distance"),
     ("nine_qubit_css", "independent CSS, incidence, and 320 energy-plateau checks"),
     ("five_qubit", "three canonical axes, 48 error identities, complete syndromes"),

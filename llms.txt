@@ -6,6 +6,8 @@
 
 Start with [README](README.md) for the principal results and [scientific overview](science/README.md) for the complete theorem, construction, and proof map. Error correction repairs a recoverable error; exact error transparency additionally preserves the logical evolution despite its unknown arrival time. The project separates general all-code obstructions from attained, sharper optima on specified codes.
 
+The [rotated surface-code patch](science/rotated_surface_patch.md) adds a geometric two-fault order lower bound and sharp distance-seven certificate. The two sister repositories treat known-product recovery and coherent sign calibration using the same original checks.
+
 ## General theorem route: which assumptions support the bounds?
 
 - [Model](science/model.md): fixed encoding, detection distance d, full physical-space error-image identities, consistent scalar sector shifts, unknown fault time, and ideal final recovery.
