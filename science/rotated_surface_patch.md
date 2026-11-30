@@ -1,7 +1,7 @@
 # Fault-transparent logical Z on a calibratable rotated surface-code patch
 
 Fix the odd-distance rotated planar CSS code with one encoded qubit and data sites
-$(x,y)$, $0\leq x,y<d$. Qubits have index $x+dy$. Use the check orientation of
+$(x,y)$, $0\leq x,y\lt d$. Qubits have index $x+dy$. Use the check orientation of
 [Coherent Syndrome Calibration](https://github.com/GoGoKo699/Coherent-Syndrome-Calibration/blob/d4defcf268ba55f745edc3482ccc5e32630e0039/science/address_theorem.md#checking-the-code-hypotheses).
 The physical Pauli basis is fixed. An unweighted count of sites in a native
 Pauli term defines its order. The native coupling budget $J$ is the sum of
@@ -51,8 +51,8 @@ gives the coupling lower bound $J/\omega\geq |f(0)|$.
 Hamiltonian exactly transparent to physical Pauli faults of weight at most
 two is at least $d+6$.
 
-Let $A$ select one site per row. It selects column 1 at $y\equiv0,3
-\pmod 4$ and column 2 at $y\equiv1,2\pmod 4$. This is a logical $X$
+Let $A$ select one site per row. It selects column 1 on rows congruent to 0 or 3 modulo 4
+and column 2 on rows congruent to 1 or 2 modulo 4. This is a logical $X$
 support. At a row junction where the column changes, the two sites lie
 in a common $Z$ plaquette, because the lower-left coordinate has
 $x+y$ odd. At a junction where the column is constant, its two sites
@@ -135,14 +135,13 @@ phase addresses, Pauli toggles, extraction and repeated drift uses.
 
 On the fixed patch all stabilizers have even Pauli weight. The $X$ and
 $Z$ logical cosets have odd weight, and so does the $Y$ coset. One way
-to see this is the parity law
-$\mathrm{wt}(PQ)=\mathrm{wt}(P)+\mathrm{wt}(Q)+\langle P,Q\rangle_{\rm symp}
-\bmod 2$.
+to see this is that the parity of the weight of a product is the sum of the factor weight
+parities and their symplectic pairing.
 It also proves parity within each coset. Thus no nontrivial logical Pauli
 shares an exact support with a stabilizer. Syndrome Reversibility Distance's
 support criterion yields $r_S=\infty$ for all known product unitaries with
 ideal original full syndrome and informed recovery. The even/odd criterion on
-this patch is also covered by [Cheng et al., Theorem 2](https://arxiv.org/html/2412.04414v2#Thmtheorem2).
+this patch is also covered by [Cheng et al., Theorem 2](https://arxiv.org/html/2412.04414v2).
 See the [support theorem in Syndrome Reversibility Distance](https://github.com/GoGoKo699/Syndrome-Reversibility-Distance/blob/main/science/support_criterion.md) for the general exact-support classification.
 
 For the static commuting drift of Coherent Syndrome Calibration, its trusted
@@ -173,6 +172,7 @@ use the known-unitary guarantee.
 
 These are separate experiments with the same code and checks: discrete Pauli
 faults during a static native logical Hamiltonian, and a repeatable product
-drift read out afterward in its own experiment. They give no threshold or
-concurrent-drift guarantee. The analytic bound covers all odd distances
+drift read out afterward in its own experiment. The two-fault gate proof assumes discrete Pauli faults and ideal recovery.
+The [calibration account](https://github.com/GoGoKo699/Coherent-Syndrome-Calibration/blob/main/science/protected_rotated_patch.md)
+separately analyzes the ideal syndrome record under a simultaneous commuting drive. The analytic bound covers all odd distances
 $d\geq5$. Attainability and optimal coupling are finite-distance results.
