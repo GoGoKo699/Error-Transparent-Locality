@@ -68,6 +68,10 @@ The earlier two-error construction uses uniform active promotions and correlated
 | [Twenty-five-qubit three-error gate](three_error_gates.md) | Seven-class seed, forced outer logical branch, full three-error responses, and all-direction optimum |
 | [Growing three-error optima](growing_three_error_gates.md) | Strict increment lifting, sign preservation, arbitrary-Hamiltonian block-moment dual, and all-depth exact costs |
 
+## A calibratable surface-code patch
+
+On an odd rotated planar patch, a [quadratic logical-cut certificate](rotated_surface_patch.md) forces native order at least $d+6$ for logical $Z$ through two faults. Exact rational certificates attain this bound at $d=5,7$. At distance seven, the optimal native coupling budget at order 13 is $25\omega$. The same original checks support known-product-unitary recovery and signed calibration of static coherent $Z$ drift.
+
 ## Protected entanglers and universal encoded control
 
 Keep $M$ product blocks of $Q_m$ fixed, with $m\ge2$. For a prescribed nonidentity logical Pauli string $P$ of logical weight $p$, its target coset has minimum physical weight $D=pd$. The ordinary distance of the full product code is still $d$. The [pure-string theorem](protected_entangling_gates.md) gives

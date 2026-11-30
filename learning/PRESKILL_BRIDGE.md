@@ -1,6 +1,6 @@
 # From Preskill's QEC foundations to error-transparent locality
 
-Error-Transparent Locality and Syndrome Reversibility Distance share one educational anchor: John Preskill, *Quantum Information*, Chapter 7, updated March 2026. The [author's course index](https://preskill.caltech.edu/ph229/index.html) links the [complete chapter](https://www.preskill.caltech.edu/ph219/chap7_26_6A.pdf). Page numbers below are the chapter's printed numbers; PDF viewer numbers are six larger.
+Error-Transparent Locality, Syndrome Reversibility Distance, and Coherent Syndrome Calibration share one educational anchor: John Preskill, *Quantum Information*, Chapter 7, updated March 2026. The [author's course index](https://preskill.caltech.edu/ph229/index.html) links the [complete chapter](https://www.preskill.caltech.edu/ph219/chap7_26_6A.pdf). Page numbers below are the chapter's printed numbers; PDF viewer numbers are six larger.
 
 Preskill supplies the foundations of correctability, distance, CSS codes, stabilizers, and concatenation. The Hamiltonian, twirl, moment, coupling, and control arguments below are supplied locally. Sections 9–14 connect them to the separate syndrome-readout experiment, optimal concatenated families through three physical errors, sparse synthesis, and protected logical strings. Their complete statements and proofs are in the [scientific account](../science/README.md). The [milestone map](MILESTONES.md) organizes a progression through those dependencies.
 
@@ -468,6 +468,10 @@ e_{\rm opt}=\varepsilon_{\rm opt}
 ```
 
 Here $e_{\rm opt}$ is optimal entanglement infidelity and $\varepsilon_{\rm opt}$ is optimal half-diamond error in that readout experiment. The known rotation can still cause information loss because the measurement is prescribed. This formula does not describe an unknown-time gate fault, and the two models do not automatically compose.
+
+### The same rotated patch in all three experiments
+
+After §§7.7 and 7.10.4, read §§7.18.2–7.18.4 for chains and loops on surface codes. In the [rotated patch proof](../science/rotated_surface_patch.md), a logical $X$ cut has odd intersection with every logical $Z$ support. A quadratic in the cut incidence gives a sharper two-fault order obstruction than total weight alone. Separate parity of stabilizers and logical operators explains reversible readout. Trusted signed biases on one logical $Z$ row then provide the sign class needed for informed recovery of a calibrated coherent drift.
 
 ## 10. Concatenation, parity, and one-error gates
 

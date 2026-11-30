@@ -4,14 +4,17 @@
 
 A correctable fault during a gate can change the logical evolution rate until recovery. Exact error transparency removes this timing dependence: the physical Hamiltonian implements the same logical generator in the code and every protected error image. This repository proves general interaction-order and native coupling bounds, gives a sharp four-body witness, and constructs resource-optimal protected controls and entanglers on fixed concatenated five-qubit codes.
 
-## Sister projects: Protected Gates and Syndrome Readout
+## Sister projects: Protected Gates, Syndrome Readout, and Calibration
 
 | Sister repository | Central question |
 |---|---|
 | **[Error-Transparent Locality](https://github.com/GoGoKo699/Error-Transparent-Locality) (this repository)** | Which native interaction order and coupling budget let a logical gate tolerate faults at unknown times? |
 | **[Syndrome Reversibility Distance](https://github.com/GoGoKo699/Syndrome-Reversibility-Distance)** | When does the original syndrome measurement preserve logical information after a known product unitary? |
+| **[Coherent Syndrome Calibration](https://github.com/GoGoKo699/Coherent-Syndrome-Calibration)** | Which sites need trusted signed pulses to learn coherent rotation signs from the original syndrome? |
 
 The [shared gate/readout theorem](science/gate_readout_tradeoff.md) connects the two requirements on a fixed code. The gate and readout models retain separate assumptions.
+
+On the [same calibratable rotated surface-code patch](science/rotated_surface_patch.md), two-fault-transparent logical $Z$ requires native order at least $d+6$ for every odd $d\geq5$. The order is sharp at $d=5,7$. At distance seven the optimal normalized coupling is $J/\omega=25$. The patch also admits exact known-product-unitary recovery and calibration with $d$ trusted signed phase addresses.
 
 ## General resource bounds
 
@@ -78,7 +81,7 @@ The first entangler's compact dense specification contains **41,032,000,000 nati
 | Study from the shared educational anchor | [Learning guide](learning/README.md), [Preskill bridge](learning/PRESKILL_BRIDGE.md), and [30 milestones](learning/MILESTONES.md) |
 | Check attribution and nearest precedents | [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib) |
 
-The shared educational anchor is **John Preskill, _Quantum Information_, Chapter 7, “Quantum Error Correction”**, in the author-hosted draft updated March 2026. This project's bridge selects relevant sections and translates notation and Pauli phases; its twelve background and eighteen narrative milestones lead through protected entanglers and universal encoded control. The [sister project's Preskill bridge](https://github.com/GoGoKo699/Syndrome-Reversibility-Distance/blob/main/learning/PRESKILL_BRIDGE.md) follows the readout argument with its own 30-milestone map.
+The shared educational anchor is **John Preskill, _Quantum Information_, Chapter 7, “Quantum Error Correction”**, in the author-hosted draft updated March 2026. This project's bridge selects relevant sections and translates notation and Pauli phases; its twelve background and eighteen narrative milestones lead through protected entanglers and universal encoded control. The [calibration project's Preskill bridge](https://github.com/GoGoKo699/Coherent-Syndrome-Calibration/blob/main/learning/PRESKILL_BRIDGE.md) follows syndrome identifiability. The [readout project's Preskill bridge](https://github.com/GoGoKo699/Syndrome-Reversibility-Distance/blob/main/learning/PRESKILL_BRIDGE.md) follows the readout argument with its own 30-milestone map.
 
 ## Reproduce the certificates
 
@@ -88,7 +91,7 @@ Only Python 3.10 or later and its standard library are required:
 python verification/run_all.py
 ```
 
-The [verification guide](verification/README.md) describes fourteen exact checks and their committed JSON records. They cover full error-image identities, code and stabilizer properties, coefficient normalization, moment primal/dual certificates, sparse constructions, recursive response coverage, entanglers, and control phases. No floating-point tolerance is used. Finite certificates support the stated instances; the general and arbitrary-depth conclusions use the analytical proofs.
+The [verification guide](verification/README.md) describes sixteen exact checks and their committed JSON records. They cover full error-image identities, code and stabilizer properties, coefficient normalization, moment primal/dual certificates, sparse constructions, recursive response coverage, entanglers, and control phases. No floating-point tolerance is used. Finite certificates support the stated instances; the general and arbitrary-depth conclusions use the analytical proofs.
 
 ## Physical scope
 
