@@ -50,11 +50,15 @@ jobs:
             --revision "$CAPTURE_REVISION" \
             --page "$REPRESENTATIVE_PAGE" \
             --output "$RUNNER_TEMP/hosted-probe"
-      - name: Record observed math hosts for the representative page
+      - name: Record observed math host counts on the affected pages
         if: ${{ !cancelled() }}
         run: |
           export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
-          node - "$RUNNER_TEMP/hosted-probe/math-source.json" "$RUNNER_TEMP/hosted-diagnostic" <<'HOSTED_DIAGNOSTIC'
+          for page in science/rotated_surface_patch.md; do
+            diagnostic="$RUNNER_TEMP/hosted-diagnostic/${page##*/}"
+            mkdir -p "$diagnostic"
+            python3 verification/hosted_math/check_rendered_math.py inventory --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --page "$page" --output "$diagnostic/inventory.json"
+            node - "$diagnostic/inventory.json" "$diagnostic" <<'HOSTED_DIAGNOSTIC'
           'use strict';
           const {chromium}=require('playwright');
           const {writeFile,readFile,mkdir}=require('node:fs/promises');
@@ -87,41 +91,7 @@ jobs:
               const observation=await article.evaluate(root=>{
                 const hosts=[...root.querySelectorAll('math-renderer')];
                 const usable=hosts.filter(h=>!!h.querySelector('math'));
-                return {hosts:hosts.length,math:usable.length,unparsed:root.innerText.split('\n').filter(x=>x.includes('
-        if: ${{ !cancelled() }}
-        run: |
-          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
-          node verification/hosted_math/capture_hosted_math.cjs \
-            --root "$GITHUB_WORKSPACE/checked-source" \
-            --repository "$GITHUB_REPOSITORY" \
-            --revision "$CAPTURE_REVISION" \
-            --output "$RUNNER_TEMP/hosted-first" || {
-              result=$?
-              if test -f "$RUNNER_TEMP/hosted-first/hosted-report.json" &&
-                 grep -Eq 'HTTP (502|503|504)' "$RUNNER_TEMP/hosted-first/hosted-report.json"; then
-                node verification/hosted_math/capture_hosted_math.cjs \
-                  --root "$GITHUB_WORKSPACE/checked-source" \
-                  --repository "$GITHUB_REPOSITORY" \
-                  --revision "$CAPTURE_REVISION" \
-                  --output "$RUNNER_TEMP/hosted-resume" \
-                  --resume-from "$RUNNER_TEMP/hosted-first"
-              else
-                exit "$result"
-              fi
-            }
-      - name: Retain the captures and comparison reports
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: hosted-math-${{ env.CAPTURE_REVISION }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/hosted-first
-            ${{ runner.temp }}/hosted-resume
-            ${{ runner.temp }}/hosted-probe
-            ${{ runner.temp }}/hosted-diagnostic
-          if-no-files-found: error
-          retention-days: 14
-)),
+                return {hosts:hosts.length,math:usable.length,unparsed:root.innerText.split('\n').filter(x=>x.includes('$')),
                   formulas:hosts.map(h=>[h.querySelector('math')?.getAttribute('data-latex')||h.textContent.trim(),h.className]),
                   errors:[...root.querySelectorAll('merror,[data-mjx-error],.katex-error,math-renderer .flash-error')].map(e=>e.textContent.trim())};
               });
@@ -138,6 +108,7 @@ jobs:
            }
           })().catch(error=>{console.error(error);process.exitCode=1;});
           HOSTED_DIAGNOSTIC
+          done
       - name: Compare all hosted pages at both widths
         if: ${{ !cancelled() }}
         run: |
@@ -169,5 +140,6 @@ jobs:
             ${{ runner.temp }}/hosted-first
             ${{ runner.temp }}/hosted-resume
             ${{ runner.temp }}/hosted-probe
+            ${{ runner.temp }}/hosted-diagnostic
           if-no-files-found: error
           retention-days: 14
