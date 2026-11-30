@@ -5,7 +5,7 @@ $(x,y)$, $0\leq x,y\lt d$. Qubits have index $x+dy$. Use the check orientation o
 [Coherent Syndrome Calibration](https://github.com/GoGoKo699/Coherent-Syndrome-Calibration/blob/d4defcf268ba55f745edc3482ccc5e32630e0039/science/address_theorem.md#checking-the-code-hypotheses).
 The physical Pauli basis is fixed. An unweighted count of sites in a native
 Pauli term defines its order. The native coupling budget $J$ is the sum of
-absolute nonidentity Pauli coefficients. Write $\omega=|\Omega|>0$ for a
+absolute nonidentity Pauli coefficients. Write $\omega=|\Omega|\gt0$ for a
 logical target $\Omega Z_L+cI$. The same code and original syndrome projectors
 are used in the three experiments.
 
@@ -36,7 +36,7 @@ normalized coefficients $c_z$ are
 ```math
   \sum_z c_z=1,\qquad
   \sum_z c_z z_i=0,\qquad
-  \sum_z c_z z_i z_j=0 \quad(i<j).
+  \sum_z c_z z_i z_j=0 \quad(i\lt j).
 ```
 The identity $(-1)^{z_i+z_j}=1-2z_i-2z_j+4z_i z_j$ gives the pair equation.
 The exact $J/\omega$ optimization is $\min\sum_z|c_z|$ over these equations

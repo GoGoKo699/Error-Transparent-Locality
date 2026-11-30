@@ -109,7 +109,7 @@ The following complete calculation isolates the timing issue with only eight bas
 V|0\rangle=|000\rangle,\qquad V|1\rangle=|111\rangle
 ```
 
-and protect only $\{I,X_1,X_2,X_3\}$. The checks $Z_1Z_2$ and $Z_2Z_3$ distinguish its four error images:
+and protect the four errors $I$, $X_1$, $X_2$, and $X_3$. The checks $Z_1Z_2$ and $Z_2Z_3$ distinguish its four error images:
 
 | Error | Image of $\lvert0\rangle$ | Image of $\lvert1\rangle$ | Check eigenvalues |
 |---|---|---|---|
@@ -559,7 +559,7 @@ A third physical error can be a nontrivial logical Pauli of a bottom five-qubit 
 | $F_1$ | $(5,3,3,4,0)$ | $675/32$ |
 | $B_5$ | $(3,3,3,3,3)$ | $-3/2$ |
 
-For a bottom weight $w\in\{0,3,4,5\}$, the cubic polynomial
+For a bottom weight $w$ of 0, 3, 4, or 5, the cubic polynomial
 
 ```math
 p(w)=\frac{4w^3-33w^2+68w}{15}
